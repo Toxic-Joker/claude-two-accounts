@@ -28,8 +28,8 @@ for f in "$BIN/claude2-app" "$BIN/claude2"; do
   [ -x "$f" ] || fail "$f missing or not executable"
 done
 pass "launchers installed"
-[ -d "$HOME/.claude-alt" ] || fail "~/.claude-alt not created"
-pass "~/.claude-alt created"
+[ -d "$HOME/.claude-alt" ] || fail ".claude-alt not created"
+pass ".claude-alt created"
 [ -f "$ENTRY" ] || fail "menu entry missing"
 grep -qx "Exec=$HOME/.local/bin/claude2-app %U" "$ENTRY" || fail "menu entry Exec line wrong: $(grep '^Exec=' "$ENTRY")"
 if grep -q '@HOME@' "$ENTRY"; then fail "menu entry still has @HOME@"; fi
@@ -52,7 +52,7 @@ for f in "$BIN/claude2-app" "$BIN/claude2" "$ENTRY"; do
   [ ! -e "$f" ] || fail "$f still there after uninstall"
 done
 pass "uninstall removes launchers and menu entry"
-[ -d "$HOME/.claude-alt" ] || fail "uninstall deleted ~/.claude-alt"
-pass "uninstall keeps ~/.claude-alt"
+[ -d "$HOME/.claude-alt" ] || fail "uninstall deleted .claude-alt"
+pass "uninstall keeps .claude-alt"
 
 echo "All install tests passed."
