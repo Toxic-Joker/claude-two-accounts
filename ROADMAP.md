@@ -2,6 +2,60 @@
 
 Ideas for where this could go, roughly in order of value. Unless marked done, they aren't built yet. Open an issue to discuss one, or send a pull request.
 
+## At a glance
+
+```mermaid
+flowchart LR
+  subgraph DONE["Done"]
+    direction TB
+    L["Linux launcher<br/>+ installer"]
+    S["Windows & macOS<br/>sketches (untested)"]
+    O["Sharing options<br/>in the README"]
+    Q["8. Quality<br/>lint + install test in CI"]
+  end
+
+  subgraph NEXT["Next"]
+    direction TB
+    W["1. Windows, tested"]
+    M["2. macOS, tested"]
+    N["3. Any number<br/>of accounts"]
+    K["4. Share skills<br/>and settings"]
+  end
+
+  subgraph LATER["Later"]
+    direction TB
+    V["5. See which<br/>account you're on"]
+    D["6. Separate<br/>dock icons"]
+    X["7. Switch account<br/>at a usage limit"]
+  end
+
+  subgraph NOPE["Not planned"]
+    direction TB
+    P1["Sharing logins<br/>or tokens"]
+    P2["Patching the<br/>Claude app"]
+  end
+
+  S --> W
+  S --> M
+  L --> N
+  O --> K
+  N --> K
+  N --> V
+  N --> D
+  L --> X
+
+  classDef done fill:#d8f3dc,stroke:#2d6a4f,color:#111
+  classDef next fill:#fff3bf,stroke:#b08900,color:#111
+  classDef later fill:#e7ecf5,stroke:#4a5a78,color:#111
+  classDef nope fill:#f1f1f1,stroke:#999,color:#555,stroke-dasharray:4 3
+  class L,S,O,Q done
+  class W,M,N,K next
+  class V,D,X later
+  class P1,P2 nope
+```
+
+Arrows mean "builds on". Green is done, yellow is next, blue is later, grey dashed is out of scope.
+
 ## Next
 
 ### 1. Windows, tested
