@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Claude desktop app on a second account. Runs next to the normal app:
+#  - its own app data and login:  ~/.config/Claude-alt
+#  - its Claude Code sessions use: ~/.claude-alt
+export CLAUDE_CONFIG_DIR="$HOME/.claude-alt"
+exec "${CLAUDE_DESKTOP_BIN:-claude-desktop}" --user-data-dir="$HOME/.config/Claude-alt" "$@"

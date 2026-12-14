@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Claude Code (terminal) on a second account.
+export CLAUDE_CONFIG_DIR="$HOME/.claude-alt"
+exec claude "$@"

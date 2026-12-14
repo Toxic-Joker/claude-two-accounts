@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Claude Code (terminal) on a second account, on macOS. Put it in a folder on your PATH.
+export CLAUDE_CONFIG_DIR="$HOME/.claude-alt"
+exec claude "$@"
