@@ -1,6 +1,10 @@
-# Two Claude accounts on one computer
+<h1 align="center">
+  <img src="docs/banner.svg" width="100%" alt="Two Claude accounts on one computer">
+</h1>
 
-[![lint](https://github.com/Toxic-Joker/claude-two-accounts/actions/workflows/lint.yml/badge.svg)](https://github.com/Toxic-Joker/claude-two-accounts/actions/workflows/lint.yml)
+<p align="center">
+  <a href="https://github.com/Toxic-Joker/claude-two-accounts/actions/workflows/lint.yml"><img src="https://github.com/Toxic-Joker/claude-two-accounts/actions/workflows/lint.yml/badge.svg" alt="lint"></a>
+</p>
 
 Run the Claude desktop app on **two accounts at the same time**, each with its own login, its own Claude Code settings, skills and history. No signing out to switch.
 
