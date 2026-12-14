@@ -4,51 +4,11 @@ Ideas for where this could go, roughly in order of value. Unless marked done, th
 
 ## At a glance
 
-```mermaid
-flowchart LR
-  subgraph DONE["Done"]
-    direction TB
-    L["Linux launcher<br/>+ installer"]
-    S["Windows & macOS<br/>sketches (untested)"]
-    O["Sharing options<br/>in the README"]
-    Q["8. Quality<br/>lint + install test in CI"]
-  end
+<p align="center">
+  <img src="docs/roadmap.svg" width="100%" alt="Roadmap. Done: Linux launcher, Windows and Mac guides, sharing options, CI checks. Next: 1 Windows tested, 2 macOS tested, 3 any number of accounts, 4 share skills and settings. Later: 5 which account am I on, 6 separate dock icons, 7 switch at usage limit. Not planned: sharing logins, patching the app.">
+</p>
 
-  subgraph NEXT["Next"]
-    direction TB
-    W["1. Windows, tested"]
-    M["2. macOS, tested"]
-    N["3. Any number<br/>of accounts"]
-    K["4. Share skills<br/>and settings"]
-  end
-
-  subgraph LATER["Later"]
-    direction TB
-    V["5. See which<br/>account you're on"]
-    D["6. Separate<br/>dock icons"]
-    X["7. Switch account<br/>at a usage limit"]
-  end
-
-  subgraph NOPE["Not planned"]
-    direction TB
-    P1["Sharing logins<br/>or tokens"]
-    P2["Patching the<br/>Claude app"]
-  end
-
-  DONE ==> NEXT ==> LATER
-  LATER ~~~ NOPE
-
-  classDef done fill:#d8f3dc,stroke:#2d6a4f,color:#111
-  classDef next fill:#fff3bf,stroke:#b08900,color:#111
-  classDef later fill:#e7ecf5,stroke:#4a5a78,color:#111
-  classDef nope fill:#f1f1f1,stroke:#999,color:#555,stroke-dasharray:4 3
-  class L,S,O,Q done
-  class W,M,N,K next
-  class V,D,X later
-  class P1,P2 nope
-```
-
-Read it left to right: green is done, yellow is next, blue is later, grey dashed is out of scope. Numbers match the sections below.
+Numbers match the sections below. To change the picture, edit the lists in [`docs/make_roadmap_svg.py`](docs/make_roadmap_svg.py) and run `python3 docs/make_roadmap_svg.py docs/roadmap.svg`.
 
 ## Next
 

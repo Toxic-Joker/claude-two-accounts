@@ -152,6 +152,8 @@ It installs into a throwaway home folder with a fake app, checks the launchers, 
 
 ## Roadmap
 
+<a href="ROADMAP.md"><img src="docs/roadmap.svg" width="100%" alt="Roadmap overview: what is done, next, later and not planned. Details in ROADMAP.md."></a>
+
 Planned ideas (tested Windows and macOS installers, any number of accounts, sharing skills between accounts, and more) are in [ROADMAP.md](ROADMAP.md).
 
 ## License
