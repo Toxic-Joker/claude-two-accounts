@@ -1,6 +1,6 @@
 # Roadmap
 
-Ideas for where this could go, roughly in order of value. None of them are built yet. Open an issue to discuss one, or send a pull request.
+Ideas for where this could go, roughly in order of value. Unless marked done, they aren't built yet. Open an issue to discuss one, or send a pull request.
 
 ## Next
 
@@ -36,7 +36,7 @@ Both windows currently group under one dock icon because they share `StartupWMCl
 When one account hits its usage limit, offer to continue the work in the other account's app, through a handoff note the new session reads first. This would stay opt-in and never move login data.
 
 ### 8. Quality
-- A GitHub Action running `shellcheck` on the scripts and `desktop-file-validate` on the menu entry.
+- ~~A GitHub Action running `shellcheck` on the scripts and `desktop-file-validate` on the menu entry.~~ Done: [`lint.yml`](.github/workflows/lint.yml).
 - An install test in a throwaway `HOME`, like the one used to check this repo.
 
 ## Not planned
