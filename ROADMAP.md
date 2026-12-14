@@ -35,14 +35,8 @@ flowchart LR
     P2["Patching the<br/>Claude app"]
   end
 
-  S --> W
-  S --> M
-  L --> N
-  O --> K
-  N --> K
-  N --> V
-  N --> D
-  L --> X
+  DONE ==> NEXT ==> LATER
+  LATER ~~~ NOPE
 
   classDef done fill:#d8f3dc,stroke:#2d6a4f,color:#111
   classDef next fill:#fff3bf,stroke:#b08900,color:#111
@@ -54,7 +48,7 @@ flowchart LR
   class P1,P2 nope
 ```
 
-Arrows mean "builds on". Green is done, yellow is next, blue is later, grey dashed is out of scope.
+Read it left to right: green is done, yellow is next, blue is later, grey dashed is out of scope. Numbers match the sections below.
 
 ## Next
 
