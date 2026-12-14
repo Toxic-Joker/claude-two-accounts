@@ -137,6 +137,14 @@ To go back, set the launcher to `~/.claude-alt` again.
 
 This removes the launchers and the menu entry. The second account's data stays in `~/.claude-alt` and `~/.config/Claude-alt`; delete those folders to remove it completely (that also signs the account out on this computer).
 
+## Test
+
+```bash
+tests/install-test.sh
+```
+
+It installs into a throwaway home folder with a fake app, checks the launchers, the menu entry and what they pass to the app, then uninstalls. Your real setup isn't touched. CI runs it on every push, with `shellcheck` and `desktop-file-validate`.
+
 ## Other platforms
 
 - **Windows:** not tested yet. [windows/README.md](windows/README.md) explains how it should work there, with a PowerShell launcher sketch and a `claude2.cmd` terminal wrapper.

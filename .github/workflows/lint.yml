@@ -16,7 +16,7 @@ jobs:
       - name: shellcheck
         run: |
           shellcheck --version
-          shellcheck install.sh bin/claude2 bin/claude2-app macos/claude2 macos/claude2-app.sh macos/make-launcher.sh
+          shellcheck install.sh bin/claude2 bin/claude2-app macos/claude2 macos/claude2-app.sh macos/make-launcher.sh tests/install-test.sh
 
       - name: desktop-file-validate
         run: |
@@ -24,3 +24,6 @@ jobs:
           sudo apt-get install -y -qq desktop-file-utils
           sed "s|@HOME@|$HOME|g" desktop/claude2-app.desktop.in > "$RUNNER_TEMP/claude2-app.desktop"
           desktop-file-validate "$RUNNER_TEMP/claude2-app.desktop"
+
+      - name: install test
+        run: tests/install-test.sh

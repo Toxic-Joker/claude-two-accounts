@@ -37,7 +37,7 @@ When one account hits its usage limit, offer to continue the work in the other a
 
 ### 8. Quality
 - ~~A GitHub Action running `shellcheck` on the scripts and `desktop-file-validate` on the menu entry.~~ Done: [`lint.yml`](.github/workflows/lint.yml).
-- An install test in a throwaway `HOME`, like the one used to check this repo.
+- ~~An install test in a throwaway `HOME`, like the one used to check this repo.~~ Done: [`tests/install-test.sh`](tests/install-test.sh), run in CI.
 
 ## Not planned
 
