@@ -104,6 +104,11 @@ Store (MSIX) apps get a private view of `%APPDATA%`. Files that the app, or a Cl
 ### Updates move the app
 The Store folder's name contains the version, so it changes with every update. The launcher looks up `<package folder>\app\Claude.exe` on each start, and the shortcut points at the launcher, with its icon copied to a stable place. A shortcut aimed straight at the `WindowsApps` folder would break after an update. If the icon ever goes blank, re-run `claude2-make-shortcut.ps1`.
 
+### A PowerShell window full of app logs
+If a PowerShell window opens next to the Account 2 app and fills with lines like `MaxListenersExceededWarning`, `DeprecationWarning` or `Render frame was disposed`, those are the app's own internal log messages, which are normally hidden. They're harmless. The window appears because `powershell -WindowStyle Hidden` is ignored when **Windows Terminal** is the default terminal (the Windows 11 default), and the app attaches its log to that console. Don't close the window while the app is open: closing it closes the app too.
+
+The shortcut avoids this by starting the launcher through `conhost.exe --headless`, which gives it no window at all. If you made your shortcut with an older version of this repo, re-run `claude2-make-shortcut.ps1` to update it.
+
 Older, non-Store installs at `%LOCALAPPDATA%\AnthropicClaude\claude.exe` are used as a fallback; that path wasn't tested.
 
 ### Sign-in links

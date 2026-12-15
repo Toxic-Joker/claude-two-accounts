@@ -26,8 +26,11 @@ if ($exe -and (Test-Path $exe)) {
 
 $lnk = Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::Programs, [Environment+SpecialFolderOption]::Create)) "Claude (Account 2).lnk"
 $sh = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
-$sh.TargetPath = "powershell.exe"
-$sh.Arguments = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$bin\claude2-app.ps1`""
+# conhost --headless runs the launcher with no console window at all. -WindowStyle Hidden alone is
+# ignored when Windows Terminal is the default terminal, and the app then writes its log into a
+# window that stays open (closing it closes the app).
+$sh.TargetPath = Join-Path $env:SystemRoot "System32\conhost.exe"
+$sh.Arguments = "--headless powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$bin\claude2-app.ps1`""
 if (Test-Path $ico) { $sh.IconLocation = $ico }
 $sh.WorkingDirectory = $env:USERPROFILE
 $sh.Save()

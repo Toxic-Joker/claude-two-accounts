@@ -36,6 +36,8 @@ try {
   $sc = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
   if ($sc.Arguments -notmatch "claude2-app\.ps1") { Fail "shortcut doesn't run the launcher: $($sc.Arguments)" }
   Pass "Start menu shortcut runs the launcher"
+  if ($sc.TargetPath -notmatch "\\conhost\.exe$" -or $sc.Arguments -notmatch "^--headless ") { Fail "shortcut would open a console window: $($sc.TargetPath) $($sc.Arguments)" }
+  Pass "shortcut starts without a console window"
 
   foreach ($d in "skills", "agents", "plugins") {
     $item = Get-Item (Join-Path $alt $d) -Force
