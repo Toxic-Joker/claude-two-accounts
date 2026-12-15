@@ -55,4 +55,52 @@ pass "uninstall removes launchers and menu entry"
 [ -d "$HOME/.claude-alt" ] || fail "uninstall deleted .claude-alt"
 pass "uninstall keeps .claude-alt"
 
+# --- Option C: --shared-tools ---
+MAIN="$HOME/.claude"; ALT="$HOME/.claude-alt"
+mkdir -p "$MAIN/skills/demo" "$MAIN/agents" "$MAIN/hooks" "$MAIN/plugins"
+echo "# main" > "$MAIN/CLAUDE.md"
+echo '{"theme":"dark"}' > "$MAIN/settings.json"
+echo '{"mcpServers":{"shared":{"command":"a"}}}' > "$HOME/.claude.json"
+echo '{"mcpServers":{"own":{"command":"b"}},"oauthAccount":{"x":"second"}}' > "$ALT/.claude.json"
+echo "# old" > "$ALT/CLAUDE.md"
+mkdir -p "$ALT/history-stays"
+
+if command -v node >/dev/null; then
+  "$REPO/install.sh" --shared-tools >/dev/null
+  for d in skills agents hooks plugins CLAUDE.md; do
+    [ -L "$ALT/$d" ] && [ "$(readlink "$ALT/$d")" = "$MAIN/$d" ] || fail "$d not linked to the main account"
+  done
+  [ -d "$ALT/skills/demo" ] || fail "shared skills not visible"
+  pass "shared tools: skills, agents, hooks, plugins and CLAUDE.md linked"
+  [ "$(cat "$ALT/CLAUDE.md.bak")" = "# old" ] || fail "old CLAUDE.md not kept as .bak"
+  pass "shared tools: old CLAUDE.md kept as CLAUDE.md.bak"
+  cmp -s "$MAIN/settings.json" "$ALT/settings.json" || fail "settings.json not copied"
+  [ ! -L "$ALT/settings.json" ] || fail "settings.json should be a copy, not a link"
+  pass "shared tools: settings.json copied"
+  node -e '
+    const j = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+    if (!j.mcpServers.shared || !j.mcpServers.own) process.exit(1);
+    if (!j.oauthAccount || j.oauthAccount.x !== "second") process.exit(2);
+  ' "$ALT/.claude.json" || fail "MCP servers not merged, or account data touched"
+  pass "shared tools: MCP servers merged, account data left alone"
+  [ -d "$ALT/history-stays" ] || fail "second account's own files touched"
+  pass "shared tools: second account's own files untouched"
+
+  echo '{"theme":"light"}' > "$MAIN/settings.json"
+  "$BIN/claude2" >/dev/null
+  grep -q light "$ALT/settings.json" || fail "launcher did not sync settings"
+  pass "shared tools: launchers sync settings before starting"
+
+  "$REPO/install.sh" --shared-tools >/dev/null
+  pass "shared tools: re-running is safe"
+
+  "$REPO/install.sh" >/dev/null
+  [ ! -e "$BIN/claude2-sync.js" ] || fail "plain install did not turn the sync off"
+  [ -L "$ALT/skills" ] || fail "plain install removed links"
+  pass "plain install turns the sync off and leaves links alone"
+  "$REPO/install.sh" --uninstall >/dev/null
+else
+  echo "skip shared-tools tests (node not found)"
+fi
+
 echo "All install tests passed."

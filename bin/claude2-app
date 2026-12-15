@@ -2,5 +2,8 @@
 # Claude desktop app on a second account. Runs next to the normal app:
 #  - its own app data and login:  ~/.config/Claude-alt
 #  - its Claude Code sessions use: ~/.claude-alt
+# If claude2-sync.js sits next to this script (option C, "shared tools"), it runs first.
+sync="$(dirname "$0")/claude2-sync.js"
+if [ -f "$sync" ] && command -v node >/dev/null; then node "$sync" || true; fi
 export CLAUDE_CONFIG_DIR="$HOME/.claude-alt"
 exec "${CLAUDE_DESKTOP_BIN:-claude-desktop}" --user-data-dir="$HOME/.config/Claude-alt" "$@"

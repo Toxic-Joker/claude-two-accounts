@@ -16,6 +16,7 @@ jobs:
       - name: shellcheck
         run: |
           shellcheck --version
+          node --check bin/claude2-sync.js
           shellcheck install.sh bin/claude2 bin/claude2-app macos/claude2 macos/claude2-app.sh macos/make-launcher.sh tests/install-test.sh
 
       - name: desktop-file-validate
@@ -27,3 +28,19 @@ jobs:
 
       - name: install test
         run: tests/install-test.sh
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: PSScriptAnalyzer
+        shell: powershell
+        run: |
+          $r = 'windows', 'tests' | ForEach-Object { Invoke-ScriptAnalyzer -Path $_ -Recurse -Severity Warning, Error }
+          $r | Format-Table -AutoSize | Out-String -Width 200 | Write-Host
+          if ($r | Where-Object Severity -eq Error) { exit 1 }
+
+      - name: install test (Windows PowerShell 5.1)
+        shell: powershell
+        run: tests\windows-install-test.ps1
