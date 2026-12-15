@@ -17,7 +17,7 @@ $ErrorActionPreference = "Stop"
 
 $main     = Join-Path $env:USERPROFILE ".claude"
 $alt      = Join-Path $env:USERPROFILE ".claude-alt"
-$shortcut = Join-Path ([Environment]::GetFolderPath("Programs")) "Claude (Account 2).lnk"
+$shortcut = Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::Programs, [Environment+SpecialFolderOption]::Create)) "Claude (Account 2).lnk"
 $files    = "claude2-app.ps1", "claude2.cmd", "claude2-make-shortcut.ps1", "claude2-sync.js", "claude2.ico"
 
 if ($Uninstall) {

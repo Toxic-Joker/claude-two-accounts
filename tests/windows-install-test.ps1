@@ -1,6 +1,6 @@
 # Installs windows/install.ps1 -SharedTools into a throwaway profile, checks the result, then uninstalls.
 # Uses a stand-in for Claude.exe; never touches the real %USERPROFILE%. Run with Windows PowerShell 5.1 or PowerShell 7.
-# Note: the Start menu shortcut is created in the real Start menu and removed again by -Uninstall.
+# The Start menu shortcut goes into the throwaway %APPDATA% too.
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $PSScriptRoot
 $t = Join-Path ([IO.Path]::GetTempPath()) ("claude2-test-" + [guid]::NewGuid())
@@ -30,6 +30,12 @@ try {
     if (-not (Test-Path (Join-Path $bin $f))) { Fail "$f not installed" }
   }
   Pass "scripts and icon installed"
+
+  $lnk = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Claude (Account 2).lnk"
+  if (-not (Test-Path $lnk)) { Fail "Start menu shortcut not created" }
+  $sc = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
+  if ($sc.Arguments -notmatch "claude2-app\.ps1") { Fail "shortcut doesn't run the launcher: $($sc.Arguments)" }
+  Pass "Start menu shortcut runs the launcher"
 
   foreach ($d in "skills", "agents", "plugins") {
     $item = Get-Item (Join-Path $alt $d) -Force
@@ -61,6 +67,7 @@ try {
 
   & (Join-Path $repo "windows\install.ps1") -Uninstall -BinDir $bin | Out-Null
   if (Test-Path (Join-Path $bin "claude2-app.ps1")) { Fail "uninstall left the launcher" }
+  if (Test-Path $lnk) { Fail "uninstall left the shortcut" }
   if (-not (Test-Path (Join-Path $main "skills\demo"))) { Fail "uninstall touched the main account" }
   if (-not (Test-Path $alt)) { Fail "uninstall deleted .claude-alt" }
   Pass "uninstall removes the launchers and keeps both accounts' data"

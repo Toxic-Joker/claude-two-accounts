@@ -24,7 +24,7 @@ if ($exe -and (Test-Path $exe)) {
   Write-Warning "Claude.exe not found; the shortcut gets the default icon."
 }
 
-$lnk = Join-Path ([Environment]::GetFolderPath("Programs")) "Claude (Account 2).lnk"
+$lnk = Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::Programs, [Environment+SpecialFolderOption]::Create)) "Claude (Account 2).lnk"
 $sh = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
 $sh.TargetPath = "powershell.exe"
 $sh.Arguments = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$bin\claude2-app.ps1`""
