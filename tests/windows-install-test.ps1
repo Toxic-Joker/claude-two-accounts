@@ -1,6 +1,6 @@
 # Installs windows/install.ps1 -SharedTools into a throwaway profile, checks the result, then uninstalls.
 # Uses a stand-in for Claude.exe; never touches the real %USERPROFILE%. Run with Windows PowerShell 5.1 or PowerShell 7.
-# The Start menu shortcut goes into the throwaway %APPDATA% too.
+# The Start menu shortcut goes into the throwaway profile too.
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $PSScriptRoot
 $t = Join-Path ([IO.Path]::GetTempPath()) ("claude2-test-" + [guid]::NewGuid())
@@ -31,7 +31,7 @@ try {
   }
   Pass "scripts and icon installed"
 
-  $lnk = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Claude (Account 2).lnk"
+  $lnk = Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::Programs)) "Claude (Account 2).lnk"
   if (-not (Test-Path $lnk)) { Fail "Start menu shortcut not created" }
   $sc = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
   if ($sc.Arguments -notmatch "claude2-app\.ps1") { Fail "shortcut doesn't run the launcher: $($sc.Arguments)" }
