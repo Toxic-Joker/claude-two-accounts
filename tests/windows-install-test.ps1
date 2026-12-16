@@ -87,8 +87,10 @@ try {
   Pass "re-running is safe"
 
   # --- Account 3, with a colored icon ---
-  python -c "import PIL" 2>$null
-  $havePillow = ($LASTEXITCODE -eq 0)
+  $ErrorActionPreference = "Continue"   # a missing Python or Pillow must not stop the test
+  $havePillow = $false
+  if (Get-Command python -ErrorAction SilentlyContinue) { python -c "import PIL" 2>$null; $havePillow = ($LASTEXITCODE -eq 0) }
+  $ErrorActionPreference = "Stop"
   if ($havePillow) {
     $env:CLAUDE_ICON_SRC = Join-Path $t "logo.png"
     python -c "from PIL import Image, ImageDraw; i=Image.new('RGBA',(256,256),(0,0,0,0)); d=ImageDraw.Draw(i); d.rounded_rectangle((16,16,240,240),48,fill=(217,119,87,255)); d.ellipse((90,90,166,166),fill=(255,255,255,255)); i.save(r'$($env:CLAUDE_ICON_SRC)')"

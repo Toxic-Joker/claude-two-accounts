@@ -14,12 +14,17 @@ $ico = Join-Path $bin $acct.Icon
 $made = $false
 $src = Find-ClaudeIconSource
 $gen = Join-Path $bin "make-account-icon.py"
-$py = Get-Command py, python -ErrorAction SilentlyContinue | Select-Object -First 1
-if ($src -and (Test-Path $src) -and (Test-Path $gen) -and $py) {
-  $pyArgs = @()
-  if ($py.Name -eq "py.exe") { $pyArgs = @("-3") }
-  & $py.Source @pyArgs $gen $src $ico $acct.Name *> $null
-  $made = ($LASTEXITCODE -eq 0) -and (Test-Path $ico)
+if ($src -and (Test-Path $src) -and (Test-Path $gen)) {
+  # Try each Python until one has Pillow. Its error output must not stop the script
+  # (Windows PowerShell 5.1 turns a native command's stderr into an error when ErrorActionPreference is Stop).
+  $eap = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+  foreach ($try in @(@("python"), @("py", "-3"))) {
+    if (-not (Get-Command $try[0] -ErrorAction SilentlyContinue)) { continue }
+    $pyArgs = @($try | Select-Object -Skip 1)
+    & $try[0] @pyArgs $gen $src $ico $acct.Name 2>$null | Out-Null
+    if ($LASTEXITCODE -eq 0 -and (Test-Path $ico)) { $made = $true; break }
+  }
+  $ErrorActionPreference = $eap
 }
 if (-not $made) {
   if (Test-Path $ico) {

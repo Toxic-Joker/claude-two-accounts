@@ -14,17 +14,17 @@ COLS = [
     ("DONE", "#34d399", "done", [
         ("✓", "Linux launcher", "installer + menu entry"),
         ("1", "Windows, tested", "install.ps1 + Start menu"),
+        ("3", "Any number of accounts", "--name 3, --name work"),
         ("4", "Shared tools", "same skills, own logins"),
         ("8", "CI checks", "Linux + Windows jobs"),
     ]),
     ("NEXT", "#fbbf24", "next", [
         ("2", "macOS, tested", "Dock app + uninstall"),
-        ("3", "Any number of accounts", "install.sh --name work"),
-        ("9", "Windows: the rest", "real-PC install, sign-in"),
+        ("9", "Windows: the rest", "real-PC -Name, sign-in"),
     ]),
     ("LATER", "#60a5fa", "later", [
         ("5", "Which account am I on?", "status line + doctor"),
-        ("6", "Separate dock icons", "tell windows apart"),
+        ("6", "Tell accounts apart", "colored icons done"),
         ("7", "Switch at usage limit", "opt-in handoff note"),
     ]),
     ("NOT PLANNED", "#94a3b8", "nope", [
@@ -33,13 +33,16 @@ COLS = [
     ]),
 ]
 
+# Tall enough for the longest column.
+H = CARD_Y0 + max(len(c[3]) for c in COLS) * (CARD_H + CARD_GAP) - CARD_GAP + 76
+
 FONT = "Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 o = []
 a = o.append
 a(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}" role="img" aria-labelledby="t d">')
 a('<title id="t">claude-two-accounts roadmap</title>')
-a('<desc id="d">Done: Linux launcher, 1 Windows tested, 4 shared tools between accounts, 8 CI checks. Next: 2 macOS tested, '
-  '3 any number of accounts, 9 Windows: the rest. Later: 5 which account am I on, 6 separate dock icons, '
+a('<desc id="d">Done: Linux launcher, 1 Windows tested, 3 any number of accounts, 4 shared tools between accounts, 8 CI checks. '
+  'Next: 2 macOS tested, 9 Windows: the rest. Later: 5 which account am I on, 6 tell accounts apart, '
   '7 switch at usage limit. Not planned: sharing logins, patching the app.</desc>')
 a('<defs>'
   '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#141b2d"/></linearGradient>'

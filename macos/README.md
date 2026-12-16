@@ -46,6 +46,8 @@ open -n -a Claude --env "CLAUDE_CONFIG_DIR=$HOME/.claude-alt" --args --user-data
 
 5. Optional terminal command: put [`claude2`](claude2) in a folder on your `PATH`, then run `claude2` and `/login` with the second account. On macOS, Claude Code keeps that login in the Keychain under a key tied to the config folder, so the two accounts stay apart.
 
+**More accounts, shared tools and colored icons** (`--name`, option C, [`tools/make-account-icon.py`](../tools/make-account-icon.py)) are built for Linux and Windows but not yet for macOS. By hand, a third account is the same launcher with `.claude-3` and `Claude-3` in place of `.claude-alt` and `Claude-alt`, and option C is the same symlinks as on Linux. For the icon, the source is the `.icns` inside `Claude.app/Contents/Resources`. See roadmap item 2.
+
 ## What to watch for
 
 - **Sign in with nothing else open.** Browser sign-ins (Google, for example) come back through a `claude://` link, and macOS can hand it to your normal Claude instead, since both copies are the same app. Quit the normal Claude while signing in the second one, or use email with the code typed into the window. If an account ends up signed in to the wrong copy: quit every Claude window, open only that copy, sign out and back in.

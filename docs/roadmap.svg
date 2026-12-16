@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="728" viewBox="0 0 1200 728" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">claude-two-accounts roadmap</title>
-<desc id="d">Done: Linux launcher, 1 Windows tested, 4 shared tools between accounts, 8 CI checks. Next: 2 macOS tested, 3 any number of accounts, 9 Windows: the rest. Later: 5 which account am I on, 6 separate dock icons, 7 switch at usage limit. Not planned: sharing logins, patching the app.</desc>
+<desc id="d">Done: Linux launcher, 1 Windows tested, 3 any number of accounts, 4 shared tools between accounts, 8 CI checks. Next: 2 macOS tested, 9 Windows: the rest. Later: 5 which account am I on, 6 tell accounts apart, 7 switch at usage limit. Not planned: sharing logins, patching the app.</desc>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#141b2d"/></linearGradient><radialGradient id="glow1" cx="0.12" cy="0.05" r="0.6"><stop offset="0" stop-color="#34d399" stop-opacity="0.16"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient><radialGradient id="glow2" cx="0.95" cy="1" r="0.6"><stop offset="0" stop-color="#60a5fa" stop-opacity="0.12"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></radialGradient><filter id="soft" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.35"/></filter></defs>
-<rect width="1200" height="640" rx="24" fill="url(#bg)"/>
-<rect width="1200" height="640" rx="24" fill="url(#glow1)"/>
-<rect width="1200" height="640" rx="24" fill="url(#glow2)"/>
-<rect x="0.5" y="0.5" width="1199" height="639" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+<rect width="1200" height="728" rx="24" fill="url(#bg)"/>
+<rect width="1200" height="728" rx="24" fill="url(#glow1)"/>
+<rect width="1200" height="728" rx="24" fill="url(#glow2)"/>
+<rect x="0.5" y="0.5" width="1199" height="727" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
 <text x="48" y="72" fill="#f8fafc" font-size="30" font-weight="700" letter-spacing="-0.5">Roadmap</text>
 <text x="48" y="100" fill="#94a3b8" font-size="15">Two Claude accounts on one computer · where it's going</text>
 <g transform="translate(902,58)"><rect width="250" height="32" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.08"/><circle cx="20" cy="16" r="5" fill="#34d399"/><text x="31" y="21" fill="#cbd5e1" font-size="13">done</text><circle cx="84" cy="16" r="5" fill="#fbbf24"/><text x="95" y="21" fill="#cbd5e1" font-size="13">next</text><circle cx="144" cy="16" r="5" fill="#60a5fa"/><text x="155" y="21" fill="#cbd5e1" font-size="13">later</text><circle cx="208" cy="16" r="5" fill="none" stroke="#94a3b8" stroke-width="2"/><text x="219" y="21" fill="#cbd5e1" font-size="13">no</text></g>
@@ -35,17 +35,25 @@
 <rect x="48.0" y="384" width="258.0" height="80" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09" filter="url(#soft)"/>
 <rect x="48.0" y="402" width="4" height="44" rx="2" fill="#34d399"/>
 <circle cx="82.0" cy="424.0" r="15" fill="#34d399" fill-opacity="0.16"/>
-<text x="82.0" y="429.0" fill="#34d399" font-size="14" font-weight="700" text-anchor="middle">4</text>
-<text x="108.0" y="419" fill="#f1f5f9" font-size="15" font-weight="600">Shared tools</text>
-<text x="108.0" y="441" fill="#94a3b8" font-size="13">same skills, own logins</text>
+<text x="82.0" y="429.0" fill="#34d399" font-size="14" font-weight="700" text-anchor="middle">3</text>
+<text x="108.0" y="419" fill="#f1f5f9" font-size="15" font-weight="600">Any number of accounts</text>
+<text x="108.0" y="441" fill="#94a3b8" font-size="13">--name 3, --name work</text>
 </g>
 <g>
 <rect x="48.0" y="478" width="258.0" height="80" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09" filter="url(#soft)"/>
 <rect x="48.0" y="496" width="4" height="44" rx="2" fill="#34d399"/>
 <circle cx="82.0" cy="518.0" r="15" fill="#34d399" fill-opacity="0.16"/>
-<text x="82.0" y="523.0" fill="#34d399" font-size="14" font-weight="700" text-anchor="middle">8</text>
-<text x="108.0" y="513" fill="#f1f5f9" font-size="15" font-weight="600">CI checks</text>
-<text x="108.0" y="535" fill="#94a3b8" font-size="13">Linux + Windows jobs</text>
+<text x="82.0" y="523.0" fill="#34d399" font-size="14" font-weight="700" text-anchor="middle">4</text>
+<text x="108.0" y="513" fill="#f1f5f9" font-size="15" font-weight="600">Shared tools</text>
+<text x="108.0" y="535" fill="#94a3b8" font-size="13">same skills, own logins</text>
+</g>
+<g>
+<rect x="48.0" y="572" width="258.0" height="80" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09" filter="url(#soft)"/>
+<rect x="48.0" y="590" width="4" height="44" rx="2" fill="#34d399"/>
+<circle cx="82.0" cy="612.0" r="15" fill="#34d399" fill-opacity="0.16"/>
+<text x="82.0" y="617.0" fill="#34d399" font-size="14" font-weight="700" text-anchor="middle">8</text>
+<text x="108.0" y="607" fill="#f1f5f9" font-size="15" font-weight="600">CI checks</text>
+<text x="108.0" y="629" fill="#94a3b8" font-size="13">Linux + Windows jobs</text>
 </g>
 <circle cx="344.0" cy="150" r="19" fill="#fbbf24" fill-opacity="0.15"/><circle cx="344.0" cy="150" r="12" fill="#0b1220" stroke="#fbbf24" stroke-width="3"/><circle cx="344.0" cy="150" r="5" fill="#fbbf24"/>
 <text x="370.0" y="155" fill="#fbbf24" font-size="13" font-weight="700" letter-spacing="2">NEXT</text>
@@ -61,17 +69,9 @@
 <rect x="330.0" y="290" width="258.0" height="80" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09" filter="url(#soft)"/>
 <rect x="330.0" y="308" width="4" height="44" rx="2" fill="#fbbf24"/>
 <circle cx="364.0" cy="330.0" r="15" fill="none" stroke="#fbbf24" stroke-opacity="0.7" stroke-width="1.5"/>
-<text x="364.0" y="335.0" fill="#fbbf24" font-size="14" font-weight="700" text-anchor="middle">3</text>
-<text x="390.0" y="325" fill="#f1f5f9" font-size="15" font-weight="600">Any number of accounts</text>
-<text x="390.0" y="347" fill="#94a3b8" font-size="13">install.sh --name work</text>
-</g>
-<g>
-<rect x="330.0" y="384" width="258.0" height="80" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09" filter="url(#soft)"/>
-<rect x="330.0" y="402" width="4" height="44" rx="2" fill="#fbbf24"/>
-<circle cx="364.0" cy="424.0" r="15" fill="none" stroke="#fbbf24" stroke-opacity="0.7" stroke-width="1.5"/>
-<text x="364.0" y="429.0" fill="#fbbf24" font-size="14" font-weight="700" text-anchor="middle">9</text>
-<text x="390.0" y="419" fill="#f1f5f9" font-size="15" font-weight="600">Windows: the rest</text>
-<text x="390.0" y="441" fill="#94a3b8" font-size="13">real-PC install, sign-in</text>
+<text x="364.0" y="335.0" fill="#fbbf24" font-size="14" font-weight="700" text-anchor="middle">9</text>
+<text x="390.0" y="325" fill="#f1f5f9" font-size="15" font-weight="600">Windows: the rest</text>
+<text x="390.0" y="347" fill="#94a3b8" font-size="13">real-PC -Name, sign-in</text>
 </g>
 <circle cx="626.0" cy="150" r="11" fill="#0b1220" stroke="#60a5fa" stroke-width="3"/>
 <text x="652.0" y="155" fill="#60a5fa" font-size="13" font-weight="700" letter-spacing="2">LATER</text>
@@ -88,8 +88,8 @@
 <rect x="612.0" y="308" width="4" height="44" rx="2" fill="#60a5fa"/>
 <circle cx="646.0" cy="330.0" r="15" fill="none" stroke="#60a5fa" stroke-opacity="0.7" stroke-width="1.5"/>
 <text x="646.0" y="335.0" fill="#60a5fa" font-size="14" font-weight="700" text-anchor="middle">6</text>
-<text x="672.0" y="325" fill="#f1f5f9" font-size="15" font-weight="600">Separate dock icons</text>
-<text x="672.0" y="347" fill="#94a3b8" font-size="13">tell windows apart</text>
+<text x="672.0" y="325" fill="#f1f5f9" font-size="15" font-weight="600">Tell accounts apart</text>
+<text x="672.0" y="347" fill="#94a3b8" font-size="13">colored icons done</text>
 </g>
 <g>
 <rect x="612.0" y="384" width="258.0" height="80" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.09" filter="url(#soft)"/>
@@ -115,5 +115,5 @@
 <text x="954.0" y="325" fill="#cbd5e1" font-size="15" font-weight="600">Patching the app</text>
 <text x="954.0" y="347" fill="#94a3b8" font-size="13">launchers only, no mods</text>
 </g>
-<text x="48" y="610" fill="#64748b" font-size="13">Numbers match the sections in ROADMAP.md · ideas and pull requests welcome</text>
+<text x="48" y="698" fill="#64748b" font-size="13">Numbers match the sections in ROADMAP.md · ideas and pull requests welcome</text>
 </svg>
