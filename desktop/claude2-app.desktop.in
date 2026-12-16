@@ -1,8 +1,8 @@
 [Desktop Entry]
-Name=Claude (Account 2)
-Comment=Claude on a second account: own login (~/.config/Claude-alt), Claude Code on ~/.claude-alt
-Exec=@HOME@/.local/bin/claude2-app %U
-Icon=claude-desktop
+Name=Claude (@LABEL@)
+Comment=Claude on another account: own login (@DATA@), Claude Code on @CONFIG@
+Exec=@BIN@/@APP@ %U
+Icon=@ICON@
 Type=Application
 StartupNotify=true
 StartupWMClass=com.anthropic.Claude

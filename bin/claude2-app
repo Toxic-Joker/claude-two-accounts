@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
-# Claude desktop app on a second account. Runs next to the normal app:
-#  - its own app data and login:  ~/.config/Claude-alt
-#  - its Claude Code sessions use: ~/.claude-alt
-# If claude2-sync.js sits next to this script (option C, "shared tools"), it runs first.
+# Claude desktop app on an extra account. Runs next to the normal app with:
+#  - its own app data and login:  DATA_DIR
+#  - its Claude Code sessions use: CONFIG_DIR
+# install.sh copies this file once per account and fills in the two folders.
+CONFIG_DIR="$HOME/.claude-alt"
+DATA_DIR="$HOME/.config/Claude-alt"
+# Option C ("shared tools"): claude2-sync.js syncs settings and MCP servers if this account has it turned on.
 sync="$(dirname "$0")/claude2-sync.js"
-if [ -f "$sync" ] && command -v node >/dev/null; then node "$sync" || true; fi
-export CLAUDE_CONFIG_DIR="$HOME/.claude-alt"
-exec "${CLAUDE_DESKTOP_BIN:-claude-desktop}" --user-data-dir="$HOME/.config/Claude-alt" "$@"
+if [ -f "$sync" ] && command -v node >/dev/null; then CLAUDE_ACCOUNT_DIR="$CONFIG_DIR" node "$sync" || true; fi
+export CLAUDE_CONFIG_DIR="$CONFIG_DIR"
+exec "${CLAUDE_DESKTOP_BIN:-claude-desktop}" --user-data-dir="$DATA_DIR" "$@"

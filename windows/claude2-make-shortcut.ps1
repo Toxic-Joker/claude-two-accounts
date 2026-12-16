@@ -1,36 +1,49 @@
-# Creates the "Claude (Account 2)" Start menu shortcut for claude2-app.ps1 (in the same folder).
+# Creates the Start menu shortcut for an extra account, e.g. "Claude (Account 2)", for claude2-app.ps1 (same folder).
+#   .\claude2-make-shortcut.ps1 [-Name 3]
 # Run it from a normal PowerShell window, not from inside a Claude session: the Store app's
 # file virtualization can hide files it writes under %APPDATA%.
-# Re-run after a Claude update only if the shortcut's icon goes blank.
+# Re-run after a Claude update to refresh the icon, or if the shortcut's icon goes blank.
+param([string]$Name = "2")
+. (Join-Path $PSScriptRoot "claude2-account.ps1")
+$acct = Get-ClaudeAccount $Name
 $bin = $PSScriptRoot
-$ico = Join-Path $bin "claude2.ico"
+$ico = Join-Path $bin $acct.Icon
 
-$exe = $env:CLAUDE_DESKTOP_EXE
-if (-not $exe) {
-  $pkg = Get-AppxPackage -Name "Claude" -ErrorAction SilentlyContinue | Select-Object -First 1
-  if ($pkg) { $exe = Join-Path $pkg.InstallLocation "app\Claude.exe" }
+# Icon: the app's own logo recolored for this account, with a badge, made by make-account-icon.py.
+# Needs Python with Pillow; otherwise the app's plain icon is copied out of the versioned Store folder.
+$made = $false
+$src = Find-ClaudeIconSource
+$gen = Join-Path $bin "make-account-icon.py"
+$py = Get-Command py, python -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($src -and (Test-Path $src) -and (Test-Path $gen) -and $py) {
+  $pyArgs = @()
+  if ($py.Name -eq "py.exe") { $pyArgs = @("-3") }
+  & $py.Source @pyArgs $gen $src $ico $acct.Name *> $null
+  $made = ($LASTEXITCODE -eq 0) -and (Test-Path $ico)
 }
-if (-not $exe) {
-  $legacy = Join-Path $env:LOCALAPPDATA "AnthropicClaude\claude.exe"
-  if (Test-Path $legacy) { $exe = $legacy }
+if (-not $made) {
+  if (Test-Path $ico) {
+    "Kept the existing icon (to make a colored one: install Python and 'pip install pillow', then re-run)."
+  } else {
+    $exe = Find-ClaudeExe
+    if ($exe -and (Test-Path $exe)) {
+      Add-Type -AssemblyName System.Drawing
+      $icon = [System.Drawing.Icon]::ExtractAssociatedIcon($exe)
+      $fs = [System.IO.File]::Create($ico); $icon.Save($fs); $fs.Close()
+      "Using Claude's plain icon (for a colored one: install Python and 'pip install pillow', then re-run)."
+    } else {
+      Write-Warning "Claude.exe not found; the shortcut gets the default icon."
+    }
+  }
 }
 
-# Copy the app's icon out of the versioned MSIX folder, so the shortcut survives updates.
-if ($exe -and (Test-Path $exe)) {
-  Add-Type -AssemblyName System.Drawing
-  $icon = [System.Drawing.Icon]::ExtractAssociatedIcon($exe)
-  $fs = [System.IO.File]::Create($ico); $icon.Save($fs); $fs.Close()
-} else {
-  Write-Warning "Claude.exe not found; the shortcut gets the default icon."
-}
-
-$lnk = Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::Programs, [Environment+SpecialFolderOption]::Create)) "Claude (Account 2).lnk"
+$lnk = Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::Programs, [Environment+SpecialFolderOption]::Create)) "Claude ($($acct.Label)).lnk"
 $sh = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
 # conhost --headless runs the launcher with no console window at all. -WindowStyle Hidden alone is
 # ignored when Windows Terminal is the default terminal, and the app then writes its log into a
 # window that stays open (closing it closes the app).
 $sh.TargetPath = Join-Path $env:SystemRoot "System32\conhost.exe"
-$sh.Arguments = "--headless powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$bin\claude2-app.ps1`""
+$sh.Arguments = "--headless powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$bin\claude2-app.ps1`" -Name $($acct.Name)"
 if (Test-Path $ico) { $sh.IconLocation = $ico }
 $sh.WorkingDirectory = $env:USERPROFILE
 $sh.Save()

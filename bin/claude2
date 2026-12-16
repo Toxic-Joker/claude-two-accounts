@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Claude Code (terminal) on a second account.
-# If claude2-sync.js sits next to this script (option C, "shared tools"), it runs first.
+# Claude Code (terminal) on an extra account. install.sh copies this file once per account.
+CONFIG_DIR="$HOME/.claude-alt"
+# Option C ("shared tools"): claude2-sync.js syncs settings and MCP servers if this account has it turned on.
 sync="$(dirname "$0")/claude2-sync.js"
-if [ -f "$sync" ] && command -v node >/dev/null; then node "$sync" || true; fi
-export CLAUDE_CONFIG_DIR="$HOME/.claude-alt"
+if [ -f "$sync" ] && command -v node >/dev/null; then CLAUDE_ACCOUNT_DIR="$CONFIG_DIR" node "$sync" || true; fi
+export CLAUDE_CONFIG_DIR="$CONFIG_DIR"
 exec claude "$@"
