@@ -10,7 +10,6 @@ function Fail($m) { Write-Output "FAIL: $m"; exit 1 }
 function Pass($m) { Write-Output "ok   $m" }
 function Install-Claude2 { & (Join-Path $repo "windows\install.ps1") @args -BinDir $bin | Out-Null }
 
-$programs = $null
 try {
   $env:USERPROFILE = Join-Path $t "profile"
   $env:APPDATA = Join-Path $t "appdata"
@@ -20,7 +19,6 @@ try {
   $main = Join-Path $env:USERPROFILE ".claude"
   $alt = Join-Path $env:USERPROFILE ".claude-alt"
   $three = Join-Path $env:USERPROFILE ".claude-3"
-  $programs = [Environment]::GetFolderPath([Environment+SpecialFolder]::Programs)
 
   # Stand-in for the claude CLI: prints the folder it was started with.
   $fake = Join-Path $t "fake"
@@ -43,6 +41,8 @@ try {
   }
   Pass "scripts and icon installed"
 
+  # Look the Start menu folder up only now: Windows returns an empty path until the installer has made it.
+  $programs = [Environment]::GetFolderPath([Environment+SpecialFolder]::Programs)
   $lnk2 = Join-Path $programs "Claude (Account 2).lnk"
   if (-not (Test-Path $lnk2)) { Fail "Start menu shortcut not created" }
   $sc = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk2)
